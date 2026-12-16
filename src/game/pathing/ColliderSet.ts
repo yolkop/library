@@ -54,7 +54,7 @@ const IWEDGE_MIN = [-0.75, 0, -0.75] as const;
 const IWEDGE_MAX = [0.75, 1.5, 0.75] as const;
 
 /** Used when a prop has no baked collision proxy, matching what the server falls back to */
-const FALLBACK_SHAPE = { min: FULL_MIN, max: FULL_MAX, rot: undefined };
+const FALLBACK_SHAPE = [FULL_MIN, FULL_MAX, undefined] as const;
 
 /** A single oriented box in the collision world. Props decompose into several of these, one per box of their collision proxy */
 export interface Collider {

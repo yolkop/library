@@ -1101,6 +1101,7 @@ export class Bot {
         [CommCode.requestGameOptions]: () => this.game && this.game.sendOptions(),
         [CommCode.expireUpgrade]: () => { },
         [CommCode.clientReady]: () => { },
+        [CommCode.nameChecked]: () => { },
         [CommCode.gameLocked]: this.createPacketHandler(processGameLockedPacket),
         [CommCode.musicInfo]: (_bot: BotWithGame, packet: PacketIn) => packet.unpackLongString()
     }

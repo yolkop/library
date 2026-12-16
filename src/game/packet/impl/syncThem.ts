@@ -30,6 +30,7 @@ export const processSyncThemPacket = (game: Game, packet: PacketIn): void => {
     if (!player || (game.isReady() && player.id === game.me.id)) {
         for (let i2 = 0; i2 < FramesBetweenSyncs; i2++) {
             packet.unpackInt8U();
+            packet.unpackInt8U();
             packet.unpackRadU();
             packet.unpackRad();
             packet.unpackInt8U();
@@ -44,6 +45,8 @@ export const processSyncThemPacket = (game: Game, packet: PacketIn): void => {
 
         player.jumping = !!(controlKeys & Movement.Jump);
         player.scoping = !!(controlKeys & Movement.Scope);
+
+        packet.unpackInt8U();
 
         const oldView = structuredClone(player.view);
 

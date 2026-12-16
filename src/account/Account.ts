@@ -369,7 +369,7 @@ export class Account {
                                     return resolve(createError(QueryServicesError.NoSiteKey));
                                 }
 
-                                ws.send(JSON.stringify({
+                                if (ws.readyState === 1) ws.send(JSON.stringify({
                                     cmd: 'turnstile',
                                     turnstileSiteKey: r.sitekey,
                                     platform: bot?.platform ?? 'web',

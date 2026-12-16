@@ -405,10 +405,13 @@ export abstract class Game {
                     const shots = frame.shotsFired ?? 0;
                     const yaw = frame.yaw ?? this.state.yaw;
                     const pitch = frame.pitch ?? this.state.pitch;
+                    const forward = (keys & Movement.Forward ? 7 : 0) - (keys & Movement.Backward ? 7 : 0);
+                    const strafe = (keys & Movement.Right ? 7 : 0) - (keys & Movement.Left ? 7 : 0);
 
                     if (bufferDebug) console.log('adding', this.state.stateIdx, startIdx, idx, frame);
 
                     out.packInt8(keys);
+                    out.packInt8((forward << 4) | (strafe & 15));
                     out.packInt8(shots);
                     out.packString(coords(yaw, pitch, this.me.uniqueId));
                     out.packInt8(this.me.scale * 100);
